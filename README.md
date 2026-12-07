@@ -10,7 +10,6 @@ TavernPass is an event ticketing MVP built around Gno.land. The realm is authori
 - apps/api: Go/Gin read API for Gno realm state
 - r/tavernpass: Gno realm for events, tickets, capacity, and check-in
 - packages/shared: shared TypeScript event and ticket types
-- infra: Docker Compose for the web app and API
 
 The realm source lives in `r/tavernpass`. Its `gnomod.toml` package path contains the deployer namespace. Replace the placeholder with the deployer's Gno address before running gnodev or deploying, then set the same full package path in GNO_REALM_PATH and NEXT_PUBLIC_GNO_REALM_PATH.
 
@@ -30,13 +29,13 @@ The realm owns event and ticket state. The API reads that state through Gno RPC.
 
 ## Local setup
 
-Requirements: Node.js 22+, npm 10+, Go 1.25+. Docker is optional.
+Requirements: Node.js 22+, npm 10+, and Go 1.25+. Docker Compose and a database are not required.
 
 Install web dependencies from the repository root:
 
     npm install
 
-Copy .env.example to .env for Docker Compose and apps/web/.env.example to apps/web/.env.local for Next.js. Set GNO_REALM_PATH and NEXT_PUBLIC_GNO_REALM_PATH after the realm is available.
+Copy apps/web/.env.example to apps/web/.env.local for Next.js. Set API environment variables from apps/api/.env.example in the API process. Set GNO_REALM_PATH and NEXT_PUBLIC_GNO_REALM_PATH after the realm is available.
 
 Start the API in a second PowerShell terminal:
 
@@ -52,7 +51,7 @@ Start the web app from the repository root:
 
 The API exposes GET /healthz, GET /api/v1/events, GET /api/v1/events/:id, GET /api/v1/organizers/:wallet/events, GET /api/v1/events/:id/statistics, GET /api/v1/wallets/:wallet/tickets, GET /api/v1/tickets/:id, and POST /api/v1/checkin/scan. Event, ticket, and statistics reads come from vm/qrender on the configured realm. If the realm is not configured or the RPC is unavailable, the API returns a service error instead of presenting fabricated records.
 
-Start the stack with docker compose -f infra/docker-compose.yml up --build. Compose starts only the web app and API; both read authoritative event and ticket state from the configured Gno realm.
+Run the web app and API as local processes using the commands above. Both read authoritative event and ticket state from the configured Gno realm.
 
 ## Wallet flow
 
