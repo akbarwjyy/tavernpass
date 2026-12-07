@@ -8,12 +8,11 @@ TavernPass is an event ticketing MVP built around Gno.land. The realm is authori
 
 - apps/web: Next.js event directory, event detail, organizer dashboard and form, ticket view, and gate scanner
 - apps/api: Go/Gin read API for Gno realm state
-- blockchain/tavernpass: Gno realm for events, tickets, capacity, and check-in
+- r/tavernpass: Gno realm for events, tickets, capacity, and check-in
 - packages/shared: shared TypeScript event and ticket types
 - infra: Docker Compose and PostgreSQL metadata schema
-- docs: product, technical, and design direction
 
-The realm package path contains a deployer address. Replace the placeholder in blockchain/tavernpass/gnomod.toml with the deployer's Gno address before running gnodev or deploying. Set the same full realm path in GNO_REALM_PATH and NEXT_PUBLIC_GNO_REALM_PATH.
+The realm source lives in `r/tavernpass`. Its `gnomod.toml` package path contains the deployer namespace. Replace the placeholder with the deployer's Gno address before running gnodev or deploying, then set the same full package path in GNO_REALM_PATH and NEXT_PUBLIC_GNO_REALM_PATH.
 
 ## Architecture
 
