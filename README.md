@@ -10,7 +10,7 @@ TavernPass is an event ticketing MVP built around Gno.land. The realm is authori
 - apps/api: Go/Gin read API for Gno realm state
 - r/tavernpass: Gno realm for events, tickets, capacity, and check-in
 - packages/shared: shared TypeScript event and ticket types
-- infra: Docker Compose and PostgreSQL metadata schema
+- infra: Docker Compose for the web app and API
 
 The realm source lives in `r/tavernpass`. Its `gnomod.toml` package path contains the deployer namespace. Replace the placeholder with the deployer's Gno address before running gnodev or deploying, then set the same full package path in GNO_REALM_PATH and NEXT_PUBLIC_GNO_REALM_PATH.
 
@@ -24,10 +24,9 @@ flowchart LR
     RPC --> Realm["TavernPass Gno Realm"]
     Web -->|"Prepare transaction link"| Wallet["GnoConnect-compatible wallet"]
     Wallet -->|"Signed transaction"| RPC
-    Web -.->|"Schema exists; API persistence not connected"| DB[("PostgreSQL")]
 ```
 
-The realm owns event and ticket state. The API reads that state through Gno RPC. Wallet calls prepare transactions for users to review and sign. PostgreSQL currently contains only the initial metadata schema.
+The realm owns event and ticket state. The API reads that state through Gno RPC. Wallet calls prepare transactions for users to review and sign. The MVP has no database service.
 
 ## Local setup
 
@@ -53,7 +52,7 @@ Start the web app from the repository root:
 
 The API exposes GET /healthz, GET /api/v1/events, GET /api/v1/events/:id, GET /api/v1/organizers/:wallet/events, GET /api/v1/events/:id/statistics, GET /api/v1/wallets/:wallet/tickets, GET /api/v1/tickets/:id, and POST /api/v1/checkin/scan. Event, ticket, and statistics reads come from vm/qrender on the configured realm. If the realm is not configured or the RPC is unavailable, the API returns a service error instead of presenting fabricated records.
 
-Start the stack with docker compose -f infra/docker-compose.yml up --build. The initial PostgreSQL metadata schema is present; event and ticket metadata persistence is not yet connected to the API.
+Start the stack with docker compose -f infra/docker-compose.yml up --build. Compose starts only the web app and API; both read authoritative event and ticket state from the configured Gno realm.
 
 ## Wallet flow
 
@@ -94,7 +93,7 @@ The organizer dashboard reads organizer events and ticket statistics from the re
 
 ## Current limits
 
-The realm path is a deployment placeholder. A Gno CLI is not bundled here, so realm formatting, local devnet execution, and Onyx deployment have not been completed. PostgreSQL metadata persistence, transaction indexing, and wallet connection state are not connected yet. Wallet actions are prepared as GnoConnect links and require user approval; transaction confirmation is not tracked by the app.
+The realm path is a deployment placeholder. A Gno CLI is not bundled here, so realm formatting, local devnet execution, and Onyx deployment have not been completed. The MVP has no database or transaction indexer; add an indexer or database only if search and analytics needs outgrow direct realm reads. Wallet connection state is not integrated, and wallet actions require user approval; transaction confirmation is not tracked by the app.
 
 No private keys, mnemonics, or wallet credentials belong in this repository.
 

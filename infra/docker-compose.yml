@@ -1,21 +1,4 @@
 services:
-  postgres:
-    image: postgres:17
-    environment:
-      POSTGRES_DB: tavernpass
-      POSTGRES_USER: tavernpass
-      POSTGRES_PASSWORD: local-development-only
-    ports:
-      - "5432:5432"
-    volumes:
-      - tavernpass-postgres:/var/lib/postgresql/data
-      - ./postgres/init:/docker-entrypoint-initdb.d:ro
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U tavernpass -d tavernpass"]
-      interval: 5s
-      timeout: 3s
-      retries: 10
-
   api:
     build:
       context: ..
@@ -28,9 +11,6 @@ services:
       APP_URL: ${APP_URL:-http://localhost:3000}
     ports:
       - "8080:8080"
-    depends_on:
-      postgres:
-        condition: service_healthy
 
   web:
     build:
@@ -46,5 +26,3 @@ services:
     depends_on:
       - api
 
-volumes:
-  tavernpass-postgres:
