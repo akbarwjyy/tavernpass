@@ -1,0 +1,10 @@
+{
+  "name": "tavernpass",
+  "private": true,
+  "workspaces": ["apps/web", "packages/shared"],
+  "scripts": {
+    "dev": "npm run dev --workspace @tavernpass/web",
+    "build": "npm run build --workspace @tavernpass/web",
+    "start": "npm run start --workspace @tavernpass/web"
+  }
+}

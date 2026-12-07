@@ -1,0 +1,20 @@
+.directory-state { min-height: 140px; padding-block: 2rem; color: var(--muted); }
+.directory-state-error { border-bottom: 1px solid var(--line); }
+.directory-state-error h3 { margin: 0 0 .6rem; color: var(--ink); }
+.directory-state-error p { line-height: 1.5; }
+.event-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.event-row {
+  display: grid; grid-template-columns: 1fr 2fr 1fr auto; align-items: center; gap: 1.5rem;
+  min-height: 150px; padding-block: 1.4rem; border-bottom: 1px solid var(--line);
+}
+.event-row:last-child { border-bottom: 0; }
+.event-date, .event-capacity { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.event-main h3 { margin: 0 0 .4rem; font-size: clamp(1.2rem, 2vw, 1.8rem); }
+.event-main h3 a { text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.event-main p { margin: 0; color: var(--muted); }
+.event-capacity { margin: 0; }
+.event-open { font-weight: 750; text-underline-offset: .25em; white-space: nowrap; }
+@media (max-width: 760px) {
+  .event-row { grid-template-columns: 1fr; gap: .5rem; }
+  .event-capacity { margin-top: .5rem; }
+}

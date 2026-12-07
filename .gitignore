@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+coverage/
+dist/
+.env
+.env.*
+!.env.example
+bin/
+*.exe
+*.test
+.DS_Store

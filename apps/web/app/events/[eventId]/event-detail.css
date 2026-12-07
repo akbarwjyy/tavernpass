@@ -1,0 +1,24 @@
+.detail-page { min-height: 100vh; padding: 1rem var(--page-gutter) 5rem; }
+.event-detail { max-width: 1050px; margin: clamp(4rem, 9vw, 8rem) auto 0; }
+.event-detail > h1 {
+  margin: 1rem 0 3rem; font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(3.5rem, 9vw, 9rem); line-height: .9; letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+.event-detail-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  padding-block: 1.5rem; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line);
+}
+.event-detail-grid p { margin: 0; line-height: 1.55; }
+.event-detail-label { margin-bottom: .5rem !important; color: var(--blue); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.event-description { max-width: 700px; margin: 2rem 0; white-space: pre-wrap; line-height: 1.7; }
+.claim-panel { max-width: 700px; margin-top: 3rem; padding: 1.5rem; background: #e7eaf1; }
+.claim-panel > p:first-child { margin-top: 0; line-height: 1.5; }
+.claim-panel .form-disclaimer { margin-top: 1rem; }
+.event-closed { margin-top: 3rem; padding: 1.5rem; border: 1px solid var(--line); }
+.detail-state { max-width: 760px; margin: 15vh auto; }
+.detail-state h1 { font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: clamp(3rem, 8vw, 7rem); text-transform: uppercase; }
+.detail-state p { line-height: 1.6; }
+@media (max-width: 760px) {
+  .event-detail-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+}
