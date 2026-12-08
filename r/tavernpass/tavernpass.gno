@@ -38,7 +38,7 @@ type Ticket struct {
 var events = map[string]*Event{}
 var eventOrder []string
 var tickets = map[string]*Ticket{}
-var ticketIDsByOwner = map[string][]string
+var ticketIDsByOwner = map[string][]string{}
 var claimedTicketByEventAndOwner = map[string]string{}
 var gateStaff = map[string]bool{}
 
