@@ -11,7 +11,7 @@ TavernPass is an event ticketing MVP built around Gno.land. The realm is authori
 - r/tavernpass: Gno realm for events, tickets, capacity, and check-in
 - packages/shared: shared TypeScript event and ticket types
 
-The realm source lives in `r/tavernpass`. Its `gnomod.toml` package path contains the deployer namespace. Replace the placeholder with the deployer's Gno address before running gnodev or deploying, then set the same full package path in GNO_REALM_PATH and NEXT_PUBLIC_GNO_REALM_PATH.
+The realm source lives in `r/tavernpass`. Its `gnomod.toml` defaults to `gno.land/r/dev/tavernpass` for local development. Before deploying to Onyx, replace `dev` with the deployer's Gno address and set that full package path in GNO_REALM_PATH and NEXT_PUBLIC_GNO_REALM_PATH.
 
 ## Architecture
 
@@ -36,6 +36,16 @@ Install web dependencies from the repository root:
     npm install
 
 Copy apps/web/.env.example to apps/web/.env.local for Next.js. Set API environment variables from apps/api/.env.example in the API process. Set GNO_REALM_PATH and NEXT_PUBLIC_GNO_REALM_PATH after the realm is available.
+
+### Run the realm locally
+
+When using the prebuilt Gno binaries, set GNOROOT to a checkout of the matching Gno release so gnodev can load its standard library. For the v1.8.1 toolchain:
+
+    git clone --depth 1 --branch v1.8.1 https://github.com/gnolang/gno.git "$HOME/gno-v1.8.1"
+    export PATH="$HOME/.gno/bin:$PATH"
+    export GNOROOT="$HOME/gno-v1.8.1"
+    cd r/tavernpass
+    gnodev .
 
 Start the API in a second PowerShell terminal:
 
@@ -92,7 +102,7 @@ The organizer dashboard reads organizer events and ticket statistics from the re
 
 ## Current limits
 
-The realm path is a deployment placeholder. A Gno CLI is not bundled here, so realm formatting, local devnet execution, and Onyx deployment have not been completed. The MVP has no database or transaction indexer; add an indexer or database only if search and analytics needs outgrow direct realm reads. Wallet connection state is not integrated, and wallet actions require user approval; transaction confirmation is not tracked by the app.
+The Gno toolchain is installed separately from this repository. The realm now loads under local gnodev v1.8.1 when GNOROOT points to the matching source checkout; Onyx deployment and full transaction-flow validation remain outstanding. The MVP has no database or transaction indexer; add one only if search and analytics needs outgrow direct realm reads. Wallet connection state is not integrated, and wallet actions require user approval; transaction confirmation is not tracked by the app.
 
 No private keys, mnemonics, or wallet credentials belong in this repository.
 

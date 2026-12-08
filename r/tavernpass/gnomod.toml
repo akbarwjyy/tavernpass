@@ -1,2 +1,2 @@
-module = "gno.land/r/replace-with-deployer-address/tavernpass"
+module = "gno.land/r/dev/tavernpass"
 gno = "0.9"
