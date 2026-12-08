@@ -238,6 +238,13 @@ func Render(path string) string {
 	if len(path) >= 13 && path[:13] == "tickets.json/" {
 		return renderOwnerTicketsJSON(path[13:])
 	}
+	if len(path) >= 12 && path[:12] == "ticket.json/" {
+		ticket := tickets[path[12:]]
+		if ticket == nil {
+			return "{\"error\":\"ticket not found\"}"
+		}
+		return renderTicketJSON(ticket)
+	}
 	if len(path) >= 11 && path[:11] == "event.json/" {
 		event := events[path[11:]]
 		if event == nil {
